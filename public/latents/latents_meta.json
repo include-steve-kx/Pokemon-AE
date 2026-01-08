@@ -1,0 +1,11 @@
+{
+    "count": 4881,
+    "shapePerItem": [
+        512,
+        4,
+        4
+    ],
+    "dtype": "float16",
+    "layout": "NCHW",
+    "strideFloatsPerItem": 8192
+}

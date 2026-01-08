@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ONNX Autoencoder Browser Smoke Test</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji",
+          "Segoe UI Emoji";
+      }
+
+      body {
+        margin: 0;
+        padding: 16px;
+        background: #0b0f17;
+        color: #e6e9f2;
+      }
+
+      .row {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        align-items: flex-start;
+      }
+
+      .card {
+        background: #111827;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 12px;
+      }
+
+      canvas {
+        image-rendering: pixelated;
+        width: 256px;
+        height: 256px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: #0b0f17;
+      }
+
+      .controls {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-width: 340px;
+      }
+
+      button {
+        cursor: pointer;
+        background: #2563eb;
+        color: white;
+        border: 0;
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-weight: 600;
+      }
+      button.secondary {
+        background: #334155;
+      }
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+      }
+
+      input[type="file"] {
+        width: 100%;
+      }
+
+      pre {
+        margin: 0;
+        max-width: 820px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        line-height: 1.35;
+        font-size: 12px;
+        color: #cbd5e1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="row">
+      <div class="card">
+        <div style="display: flex; gap: 12px; flex-wrap: wrap">
+          <div>
+            <div style="margin: 0 0 8px 2px; font-weight: 700; opacity: 0.9">Input (64×64)</div>
+            <canvas id="in" width="64" height="64"></canvas>
+          </div>
+          <div>
+            <div style="margin: 0 0 8px 2px; font-weight: 700; opacity: 0.9">Output (decoded)</div>
+            <canvas id="out" width="64" height="64"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card controls">
+        <div style="font-weight: 800; font-size: 14px">Controls</div>
+        <input id="file" type="file" accept="image/png, image/jpeg" />
+        <button id="roundTrip">Round-trip (encode→decode)</button>
+        <button id="decodeRandom" class="secondary">Decode random latent</button>
+        <button id="decodeZeros" class="secondary">Decode zeros latent</button>
+        <button id="decodePokemonLatent" class="secondary">Decode random Pokémon latent</button>
+        <div style="font-size: 12px; opacity: 0.8">
+          Tip: upload any image; it will center-crop to square then resize to 64×64.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 16px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+        <div style="font-weight: 800; font-size: 14px">Log</div>
+        <button id="clearLog" class="secondary" style="padding: 6px 10px; border-radius: 10px">Clear</button>
+      </div>
+      <div style="height: 10px"></div>
+      <pre id="log"></pre>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
+
+
